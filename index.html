@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#111110">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Gains Report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -133,6 +136,54 @@ canvas{max-height:260px;}
 .mob-ex-item:last-child{border-bottom:none;}
 .mob-ex-item:active{background:var(--bg3);}
 @media(max-width:900px){.mobile-nav{display:block;}}
+/* ===== Layout helpers + phone polish ===== */
+html{-webkit-text-size-adjust:100%;}
+.main{min-width:0;}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.nowrap{white-space:nowrap;}
+.grid-5{grid-template-columns:repeat(5,1fr);}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.wk-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.macro-grid{display:contents;}
+.calc-row{display:flex;align-items:center;gap:8px;}
+.calc-row input{width:80px;}
+.calc-row span{color:var(--muted);}
+.calc-note{font-size:11px;color:var(--muted);min-height:14px;line-height:1.5;}
+.calc-note b{color:var(--text);font-weight:500;}
+.empty-row td{text-align:center;color:var(--muted);padding:24px;}
+.mobile-nav{padding-bottom:env(safe-area-inset-bottom);}
+.mob-more-panel{bottom:calc(64px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,0.5);}
+@media(max-width:768px){
+  .main{width:100%;padding:18px 14px calc(92px + env(safe-area-inset-bottom)) !important;}
+  .page-header{margin-bottom:20px;}
+  .page-title{font-size:24px;}
+  .card{padding:12px 14px;}
+  .card-val{font-size:20px;}
+  .card-grid{gap:8px;}
+  .grid-5{grid-template-columns:repeat(2,1fr);}
+  .grid-5>.card:first-child{grid-column:span 2;}
+  .grid-2{grid-template-columns:1fr;}
+  .wk-cats{grid-template-columns:repeat(2,1fr);gap:8px;}
+  .hide-sm{display:none !important;}
+  th,td{padding:10px 10px;}
+  td{font-size:12px;}
+  .gain-bar-wrap{display:none;}
+  .log-form{padding:16px;}
+  .form-row{flex-direction:column;align-items:stretch;gap:14px;}
+  .form-group{min-width:0;width:100%;}
+  .form-group input[type="date"]{display:block;min-height:44px;-webkit-appearance:none;appearance:none;}
+  .form-group input,.form-group select{width:100% !important;min-width:0 !important;font-size:16px;padding:11px 12px;}
+  .macro-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .calc-row input{flex:1;width:auto !important;}
+  .btn{width:100%;padding:13px 20px;font-size:13px;}
+  .toast{left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));text-align:center;}
+  .chart-card{padding:14px;}
+  .del-btn{padding:6px 7px;font-size:15px;}
+  .phase-btn{padding:9px 16px;}
+  .mob-btn{font-size:9px;padding:9px 2px 11px;}
+  #weekly-overall-grade{font-size:52px !important;}
+  .wk-box{padding:16px !important;}
+}
 </style>
 </head>
 <body>
@@ -179,10 +230,10 @@ canvas{max-height:260px;}
     <div class="card"><div class="card-label">Current</div><div class="card-val" id="bw-current">—</div><div class="card-sub">lbs</div></div>
     <div class="card"><div class="card-label">Starting</div><div class="card-val" id="bw-start">—</div><div class="card-sub" id="bw-start-date">lbs</div></div>
     <div class="card"><div class="card-label">Total Gain</div><div class="card-val green" id="bw-gain">—</div><div class="card-sub" id="bw-gain-sub">lbs</div></div>
-    <div class="card"><div class="card-label">Rate</div><div class="card-val green" id="bw-rate">—</div><div class="card-sub">lbs/wk avg</div></div>
+    <div class="card"><div class="card-label">Rate</div><div class="card-val green" id="bw-rate">—</div><div class="card-sub">lbs/wk · last 4 wks</div></div>
   </div>
   <div class="section-head">Nutrition · all-time avg</div>
-  <div class="card-grid" style="grid-template-columns:repeat(5,1fr);margin-bottom:24px;">
+  <div class="card-grid grid-5" style="margin-bottom:24px;">
     <div class="card"><div class="card-label">Calories</div><div class="card-val" id="n-calories-avg" style="color:#e879f9">—</div><div class="card-sub">goal: 2800</div><div class="nut-bar-wrap"><div class="nut-bar" id="n-calories-bar" style="background:#e879f9"></div></div></div>
     <div class="card"><div class="card-label">Protein</div><div class="card-val" id="n-protein-avg">—</div><div class="card-sub">goal: 155g</div><div class="nut-bar-wrap"><div class="nut-bar" id="n-protein-bar" style="background:var(--green)"></div></div></div>
     <div class="card"><div class="card-label">Carbs</div><div class="card-val" id="n-carbs-avg">—</div><div class="card-sub">goal: 400g</div><div class="nut-bar-wrap"><div class="nut-bar" id="n-carbs-bar" style="background:#60a5fa"></div></div></div>
@@ -191,7 +242,7 @@ canvas{max-height:260px;}
   </div>
   <div class="section-head">Strength Gains · all exercises</div>
   <div class="table-wrap">
-    <table><thead><tr><th>Exercise</th><th>Start</th><th>Current</th><th>PR</th><th>% Gain</th><th>Sessions</th><th>Phase</th></tr></thead>
+    <table><thead><tr><th>Exercise</th><th class="hide-sm">Start</th><th>Current</th><th>PR</th><th>Gain</th><th class="hide-sm">Sessions</th><th class="hide-sm">Phase</th></tr></thead>
     <tbody id="dash-tbody"></tbody></table>
   </div>
 </div>
@@ -206,12 +257,21 @@ canvas{max-height:260px;}
     <div class="form-row">
       <div class="form-group">
         <label>Exercise</label>
-        <select id="log-exercise" style="min-width:200px;" onchange="updateLogHint()"></select>
+        <select id="log-exercise" style="min-width:200px;" onchange="updateLogHint();updateCalc()"></select>
         <div id="log-hint" style="font-size:11px;color:var(--muted);min-height:14px;"></div>
       </div>
       <div class="form-group">
         <label>Date</label>
-        <input type="date" id="log-date">
+        <input type="date" id="log-date" onchange="updateCalc()">
+      </div>
+      <div class="form-group">
+        <label id="calc-label">Weight × reps</label>
+        <div class="calc-row">
+          <input type="number" inputmode="decimal" id="calc-w" placeholder="lbs" step="0.5" oninput="updateCalc()">
+          <span>×</span>
+          <input type="number" inputmode="numeric" id="calc-r" placeholder="reps" oninput="updateCalc()">
+        </div>
+        <div class="calc-note" id="calc-note">Fills in e1RM from your best set</div>
       </div>
       <div class="form-group">
         <label>e1RM (lbs)</label>
@@ -226,7 +286,7 @@ canvas{max-height:260px;}
   </div>
   <div class="section-head">Recent Sessions</div>
   <div class="table-wrap">
-    <table><thead><tr><th>Date</th><th>Exercise</th><th>e1RM</th><th>Phase</th><th>Δ vs prev</th><th>Notes</th><th></th></tr></thead>
+    <table><thead><tr><th>Date</th><th>Exercise</th><th>e1RM</th><th class="hide-sm">Phase</th><th>Δ</th><th class="hide-sm">Notes</th><th></th></tr></thead>
     <tbody id="recent-tbody"></tbody></table>
   </div>
 </div>
@@ -237,7 +297,7 @@ canvas{max-height:260px;}
     <div class="page-title" id="ex-detail-title"></div>
     <div class="page-sub" id="ex-detail-sub"></div>
   </div>
-  <div class="card-grid" id="ex-stat-cards" style="grid-template-columns:repeat(5,1fr);margin-bottom:24px;"></div>
+  <div class="card-grid grid-5" id="ex-stat-cards" style="margin-bottom:24px;"></div>
   <div class="chart-card">
     <div class="chart-header">
       <div>
@@ -249,7 +309,7 @@ canvas{max-height:260px;}
   </div>
   <div class="section-head">Session History</div>
   <div class="table-wrap">
-    <table><thead><tr><th>Date</th><th>e1RM</th><th>Phase</th><th>Δ vs prev</th><th>Notes</th><th></th></tr></thead>
+    <table><thead><tr><th>Date</th><th>e1RM</th><th>Phase</th><th>Δ</th><th class="hide-sm">Notes</th><th></th></tr></thead>
     <tbody id="ex-history-tbody"></tbody></table>
   </div>
 </div>
@@ -263,16 +323,18 @@ canvas{max-height:260px;}
   <div class="log-form">
     <div class="form-row">
       <div class="form-group"><label>Date</label><input type="date" id="nut-date"></div>
+      <div class="macro-grid">
       <div class="form-group"><label>Protein (g)</label><input type="number" inputmode="numeric" id="nut-protein" placeholder="0" style="width:90px;"></div>
       <div class="form-group"><label>Carbs (g)</label><input type="number" inputmode="numeric" id="nut-carbs" placeholder="0" style="width:90px;"></div>
       <div class="form-group"><label>Fat (g)</label><input type="number" inputmode="numeric" id="nut-fat" placeholder="0" style="width:90px;"></div>
       <div class="form-group"><label>Sugar (g)</label><input type="number" inputmode="numeric" id="nut-sugar" placeholder="0" style="width:90px;"></div>
-      <div class="form-group"><label>Calories</label><input type="number" inputmode="numeric" id="nut-calories" placeholder="0" style="width:90px;"></div>
+      <div class="form-group"><label>Calories</label><input type="number" inputmode="numeric" id="nut-calories" placeholder="auto" style="width:90px;"></div>
+      </div>
       <button class="btn btn-primary" id="nut-btn" onclick="logNutrition()">+ Log Day</button>
     </div>
   </div>
   <div class="section-head">This week · avg</div>
-  <div class="card-grid" style="grid-template-columns:repeat(5,1fr);margin-bottom:16px;">
+  <div class="card-grid grid-5" style="margin-bottom:16px;">
     <div class="card"><div class="card-label">Calories</div><div class="card-val" id="week-avg-calories" style="color:#e879f9">—</div><div class="card-sub" id="week-cal-days">0 days logged</div><div class="nut-bar-wrap"><div class="nut-bar" id="week-bar-calories" style="background:#e879f9"></div></div></div>
     <div class="card"><div class="card-label">Protein</div><div class="card-val green" id="week-avg-protein">—</div><div class="card-sub">goal: 155g</div><div class="nut-bar-wrap"><div class="nut-bar" id="week-bar-protein" style="background:var(--green)"></div></div></div>
     <div class="card"><div class="card-label">Carbs</div><div class="card-val blue" id="week-avg-carbs">—</div><div class="card-sub">goal: 400g</div><div class="nut-bar-wrap"><div class="nut-bar" id="week-bar-carbs" style="background:#60a5fa"></div></div></div>
@@ -280,7 +342,7 @@ canvas{max-height:260px;}
     <div class="card"><div class="card-label">Sugar</div><div class="card-val red" id="week-avg-sugar">—</div><div class="card-sub">A≤35 B≤60 C≤100</div><div class="nut-bar-wrap"><div class="nut-bar" id="week-bar-sugar" style="background:var(--red)"></div></div></div>
   </div>
   <div class="section-head">All-time avg</div>
-  <div class="card-grid" style="grid-template-columns:repeat(5,1fr);margin-bottom:24px;">
+  <div class="card-grid grid-5" style="margin-bottom:24px;">
     <div class="card"><div class="card-label">Calories avg</div><div class="card-val" id="avg-calories" style="color:#e879f9">—</div><div class="card-sub">goal: 2800</div><div class="nut-bar-wrap"><div class="nut-bar" id="bar-calories" style="background:#e879f9"></div></div></div>
     <div class="card"><div class="card-label">Protein avg</div><div class="card-val green" id="avg-protein">—</div><div class="card-sub">goal: 155g</div><div class="nut-bar-wrap"><div class="nut-bar" id="bar-protein" style="background:var(--green)"></div></div></div>
     <div class="card"><div class="card-label">Carbs avg</div><div class="card-val blue" id="avg-carbs">—</div><div class="card-sub">goal: 400g</div><div class="nut-bar-wrap"><div class="nut-bar" id="bar-carbs" style="background:#60a5fa"></div></div></div>
@@ -289,14 +351,14 @@ canvas{max-height:260px;}
   </div>
 
   <div class="chart-card" style="margin-bottom:16px;">
-    <div class="chart-header"><div><div class="chart-title">Calories over time</div></div>
+    <div class="chart-header"><div><div class="chart-title">Calories over time</div><div class="chart-meta" id="nut-range-label"></div></div>
       <div style="display:flex;gap:8px;">
-        <button class="btn" id="nut-range-btn" onclick="toggleNutRange()" style="padding:5px 12px;font-size:11px;background:var(--bg3);color:var(--muted);border:1px solid var(--border);">30 days</button>
+        <button class="btn" id="nut-range-btn" onclick="toggleNutRange()" style="padding:5px 12px;font-size:11px;background:var(--bg3);color:var(--muted);border:1px solid var(--border);width:auto;">Last 30</button>
       </div>
     </div>
     <canvas id="nut-cal-chart" style="max-height:180px;"></canvas>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px;">
+  <div class="grid-2" style="margin-bottom:12px;">
     <div class="chart-card" style="margin-bottom:0;">
       <div class="chart-header" style="margin-bottom:10px;"><div class="chart-title" style="font-size:13px;color:var(--green);">Protein</div></div>
       <canvas id="nut-p-chart" style="max-height:140px;"></canvas>
@@ -306,7 +368,7 @@ canvas{max-height:260px;}
       <canvas id="nut-c-chart" style="max-height:140px;"></canvas>
     </div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px;">
+  <div class="grid-2" style="margin-bottom:24px;">
     <div class="chart-card" style="margin-bottom:0;">
       <div class="chart-header" style="margin-bottom:10px;"><div class="chart-title" style="font-size:13px;color:var(--yellow);">Fat</div></div>
       <canvas id="nut-f-chart" style="max-height:140px;"></canvas>
@@ -318,7 +380,7 @@ canvas{max-height:260px;}
   </div>
   <div class="section-head">Nutrition Log</div>
   <div class="table-wrap">
-    <table><thead><tr><th>Date</th><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th><th>Sugar</th><th></th></tr></thead>
+    <table><thead><tr><th>Date</th><th>Cal</th><th>Pro</th><th>Carb</th><th>Fat</th><th>Sug</th><th></th></tr></thead>
     <tbody id="nut-tbody"></tbody></table>
   </div>
 </div>
@@ -350,7 +412,7 @@ canvas{max-height:260px;}
   </div>
   <div class="section-head">Weight Log</div>
   <div class="table-wrap">
-    <table><thead><tr><th>Date</th><th>Weight</th><th>Δ vs prev</th><th>Notes</th><th></th></tr></thead>
+    <table><thead><tr><th>Date</th><th>Weight</th><th>Δ</th><th class="hide-sm">Notes</th><th></th></tr></thead>
     <tbody id="bw-tbody"></tbody></table>
   </div>
 </div>
@@ -365,7 +427,7 @@ canvas{max-height:260px;}
 
   <!-- Current week live grade -->
   <div class="section-head">This Week · Live</div>
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:24px;">
+  <div class="wk-box" style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:24px;">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:20px;">
       <div>
         <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Overall Grade</div>
@@ -374,7 +436,7 @@ canvas{max-height:260px;}
       </div>
       <div id="weekly-status-msg" style="font-size:13px;color:var(--muted);max-width:300px;line-height:1.6;"></div>
     </div>
-    <div id="weekly-category-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"></div>
+    <div id="weekly-category-cards" class="wk-cats"></div>
   </div>
 
   <!-- Lock week button (shows on Sunday) -->
@@ -396,15 +458,14 @@ canvas{max-height:260px;}
         <tr>
           <th>Week</th>
           <th>Grade</th>
-          <th>Score</th>
+          <th class="hide-sm">Score</th>
           <th>Protein</th>
-          <th>Carbs</th>
-          <th>Fat</th>
-          <th>Calories</th>
+          <th class="hide-sm">Carbs</th>
+          <th class="hide-sm">Fat</th>
+          <th class="hide-sm">Calories</th>
           <th>Gym</th>
-          <th>Sessions</th>
+          <th class="hide-sm">Sessions</th>
           <th>PRs</th>
-          <th></th>
         </tr>
       </thead>
       <tbody id="weekly-history-tbody"></tbody>
@@ -448,7 +509,7 @@ canvas{max-height:260px;}
   <div class="mobile-nav-inner">
     <button class="mob-btn active" id="mob-dashboard" onclick="mobNav('dashboard')">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-      Dashboard
+      Home
     </button>
     <button class="mob-btn" id="mob-log" onclick="mobNav('log')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
@@ -460,7 +521,7 @@ canvas{max-height:260px;}
     </button>
     <button class="mob-btn" id="mob-exercises" onclick="toggleMobMore()">
       <svg viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M3 8h4M17 8h4M3 16h4M17 16h4"/></svg>
-      Exercises
+      Lifts
     </button>
     <button class="mob-btn" id="mob-weight" onclick="mobNav('weight')">
       <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="12" cy="6" r="2"/></svg>
@@ -556,6 +617,31 @@ function getPhase(d) {
 const PHASE_LABEL = {bulk:'Bulk',cut:'Cut',lean:'Lean Bulk'};
 const PHASE_COLOR = {bulk:'var(--green)',cut:'var(--red)',lean:'#60a5fa'};
 function phaseTag(p) { return `<span class="tag tag-${p}">${PHASE_LABEL[p]}</span>`; }
+const _MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtDate(d) {
+  if (!d) return '';
+  const [y, m, dd] = d.split('-');
+  const thisYear = String(getMTDate().getFullYear());
+  return `${_MON[+m-1]} ${+dd}` + (y === thisYear ? '' : ` '${y.slice(2)}`);
+}
+function ymd(dt) {
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+}
+function todayStr() { return ymd(getMTDate()); }
+function addDays(dateStr, n) { const d = new Date(dateStr + 'T12:00:00'); d.setDate(d.getDate() + n); return ymd(d); }
+// Brzycki up to 10 reps, Epley above — same formula Strong uses
+function calcE1RM(w, r) {
+  if (!(w > 0) || !(r > 0)) return null;
+  return Math.round(r <= 10 ? w * 36 / (37 - r) : w * (1 + r / 30));
+}
+function bodyweightOn(dateStr) {
+  const bw = getBWSorted();
+  if (!bw.length) return null;
+  let pick = bw[0];
+  for (const b of bw) { if (b.date <= dateStr) pick = b; else break; }
+  return pick;
+}
+function isAssisted(name) { return /assisted/i.test(name || ''); }
 function deltaStr(d) {
   if (d===null||d===undefined) return '—';
   if (d>0) return `<span class="green">+${d}</span>`;
@@ -564,12 +650,12 @@ function deltaStr(d) {
 }
 
 function setPhase(phase) {
-  const today = new Date().toISOString().split('T')[0];
+  const today = todayStr();
   // Find the most recent boundary and extend it, or start a new one
   const last = PHASE_BOUNDARIES[PHASE_BOUNDARIES.length - 1];
   if (last && last.phase === phase) return; // already on this phase
   // Cap the previous boundary at yesterday
-  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+  const yesterday = addDays(today, -1);
   last.end = yesterday;
   // Add new boundary from today onwards
   PHASE_BOUNDARIES.push({ phase, start: today, end: '2099-12-31' });
@@ -581,6 +667,7 @@ function setPhase(phase) {
   // Re-render everything so charts/tables update
   buildNav();
   renderDashboard();
+  updateBWCards();
   if (activeExercise) renderExercisePage(activeExercise);
 }
 
@@ -593,7 +680,7 @@ function updatePhaseUI() {
   const since = PHASE_BOUNDARIES.find(b => b.phase === activePhase && b.end === '2099-12-31');
   const label = document.getElementById('phase-since-label');
   if (label && since) {
-    const sinceDate = since.start === '2000-01-01' ? 'the beginning' : since.start;
+    const sinceDate = since.start === '2000-01-01' ? 'the beginning' : fmtDate(since.start);
     label.textContent = `${PHASE_LABEL[activePhase]} since ${sinceDate}`;
   }
 }
@@ -772,12 +859,12 @@ function renderDashboard() {
     const _cat = getExCategory(r.name);
     return `<tr onclick="showPage('exercise','${r.name.replace(/'/g,"\\'")}')" style="cursor:pointer">
       <td><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${CAT_COLORS[_cat]};margin-right:8px;vertical-align:middle;"></span><strong>${r.name}</strong></td>
-      <td style="color:var(--muted)">${r.first} lbs</td>
-      <td><strong>${r.last} lbs${prMark}</strong></td>
-      <td style="color:var(--yellow);font-weight:600;">${r.pr} lbs</td>
-      <td class="green">+${r.pct}%<div class="gain-bar-wrap"><div class="gain-bar" style="width:${bw}%"></div></div></td>
-      <td style="color:var(--muted)">${r.count}</td>
-      <td>${phaseTag(r.phase)}</td>
+      <td class="hide-sm nowrap" style="color:var(--muted)">${r.first} lbs</td>
+      <td class="nowrap"><strong>${r.last}${prMark}</strong></td>
+      <td class="nowrap" style="color:var(--yellow);font-weight:600;">${r.pr}</td>
+      <td class="nowrap ${r.pct>=0?'green':'red'}">${r.pct>=0?'+':''}${r.pct}%<div class="gain-bar-wrap"><div class="gain-bar" style="width:${Math.max(0,bw)}%"></div></div></td>
+      <td class="hide-sm" style="color:var(--muted)">${r.count}</td>
+      <td class="hide-sm">${phaseTag(r.phase)}</td>
     </tr>`;
   }).join('');
   updateNutAvgs('dash');
@@ -794,9 +881,34 @@ function updateLogHint() {
   if (!s.length) { hint.textContent = 'No sessions yet — first one!'; return; }
   const last = s[s.length-1];
   const pr = Math.max(...s.map(x => x.e1rm));
-  hint.innerHTML = `Last: <span style="color:var(--text)">${last.e1rm} lbs</span> on ${last.date} · PR: <span style="color:var(--yellow)">${pr} lbs</span>`;
+  hint.innerHTML = `Last: <span style="color:var(--text)">${last.e1rm} lbs</span> on ${fmtDate(last.date)} · PR: <span style="color:var(--yellow)">${pr} lbs</span>`;
   const inp = document.getElementById('log-e1rm');
   if (inp) inp.placeholder = String(last.e1rm);
+}
+
+function updateCalc() {
+  const ex   = document.getElementById('log-exercise').value;
+  const date = document.getElementById('log-date').value || todayStr();
+  const w    = parseFloat(document.getElementById('calc-w').value);
+  const r    = parseFloat(document.getElementById('calc-r').value);
+  const note = document.getElementById('calc-note');
+  const lab  = document.getElementById('calc-label');
+  const out  = document.getElementById('log-e1rm');
+  const assisted = isAssisted(ex);
+  lab.textContent = assisted ? 'Assist weight × reps' : 'Weight × reps';
+  document.getElementById('calc-w').placeholder = assisted ? 'assist lbs' : 'lbs';
+  if (assisted) {
+    const bw = bodyweightOn(date);
+    if (!bw) { note.textContent = 'Log a body weight first — pull-up load = bodyweight − assist'; return; }
+    if (isNaN(w) || isNaN(r)) { note.innerHTML = `Uses bodyweight <b>${bw.weight}</b> (${fmtDate(bw.date)}) − assist`; return; }
+    const load = +(bw.weight - w).toFixed(1);
+    const e = calcE1RM(load, r);
+    if (e) { out.value = e; note.innerHTML = `${bw.weight} bw − ${w} assist = <b>${load} lbs</b> × ${r} → e1RM <b>${e}</b>`; }
+    return;
+  }
+  if (isNaN(w) || isNaN(r)) { note.textContent = 'Fills in e1RM from your best set'; return; }
+  const e = calcE1RM(w, r);
+  if (e) { out.value = e; note.innerHTML = `${w} × ${r} → e1RM <b>${e}</b>`; }
 }
 
 async function logSession() {
@@ -821,8 +933,11 @@ async function logSession() {
     sessions.push(data);
     document.getElementById('log-e1rm').value = '';
     document.getElementById('log-notes').value = '';
+    document.getElementById('calc-w').value = '';
+    document.getElementById('calc-r').value = '';
     buildNav();
     renderLog();
+    updateCalc();
     if (isNewPR) {
       showToast(`🏆 NEW PR! ${exercise} — ${e1rm} lbs (was ${prevPR})`);
     } else {
@@ -834,6 +949,7 @@ async function logSession() {
 }
 
 async function deleteSession(id) {
+  if (!confirm('Delete this session?')) return;
   setSyncDot('loading');
   const { error } = await sb.from('sessions').delete().eq('id', id);
   if (error) { showToast('Delete failed', true); setSyncDot('err'); return; }
@@ -852,12 +968,12 @@ function renderLog() {
     const idx = exS.findIndex(x=>x.id===s.id);
     const delta = idx>0 ? s.e1rm-exS[idx-1].e1rm : null;
     return `<tr>
-      <td>${s.date}</td>
+      <td class="nowrap" style="color:var(--muted)">${fmtDate(s.date)}</td>
       <td><strong>${s.exercise}</strong></td>
-      <td><strong>${s.e1rm} lbs</strong></td>
-      <td>${phaseTag(getPhase(s.date))}</td>
-      <td>${deltaStr(delta)}</td>
-      <td style="color:var(--muted)">${s.notes||''}</td>
+      <td class="nowrap"><strong>${s.e1rm}</strong></td>
+      <td class="hide-sm">${phaseTag(getPhase(s.date))}</td>
+      <td class="nowrap">${deltaStr(delta)}</td>
+      <td class="hide-sm" style="color:var(--muted)">${s.notes||''}</td>
       <td style="white-space:nowrap"><button class="del-btn" style="color:var(--muted);margin-right:4px;" onclick="openEditSession('${s.id}')">✎</button><button class="del-btn" onclick="deleteSession('${s.id}')">✕</button></td>
     </tr>`;
   }).join('');
@@ -871,7 +987,7 @@ function renderExercisePage(name) {
   document.getElementById('ex-detail-title').textContent = name;
   const first = s[0]?.e1rm??0, last = s[s.length-1]?.e1rm??0;
   const pct = s.length>1 ? Math.round((last-first)/first*100) : 0;
-  document.getElementById('ex-detail-sub').textContent = `${first} → ${last} lbs · +${pct}% · ${s.length} sessions`;
+  document.getElementById('ex-detail-sub').textContent = `${first} → ${last} lbs · ${pct>=0?'+':''}${pct}% · ${s.length} sessions` + (isAssisted(name) ? ' · e1RM uses bodyweight − assist' : '');
 
   const bulk = s.filter(x=>getPhase(x.date)==='bulk');
   const cut  = s.filter(x=>getPhase(x.date)==='cut');
@@ -941,9 +1057,9 @@ function renderExercisePage(name) {
     const origIdx = s.length-1-ri;
     const delta = origIdx>0 ? sess.e1rm-s[origIdx-1].e1rm : null;
     return `<tr>
-      <td>${sess.date}</td><td><strong>${sess.e1rm} lbs</strong></td>
-      <td>${phaseTag(getPhase(sess.date))}</td><td>${deltaStr(delta)}</td>
-      <td style="color:var(--muted)">${sess.notes||''}</td>
+      <td class="nowrap" style="color:var(--muted)">${fmtDate(sess.date)}</td><td class="nowrap"><strong>${sess.e1rm} lbs</strong></td>
+      <td>${phaseTag(getPhase(sess.date))}</td><td class="nowrap">${deltaStr(delta)}</td>
+      <td class="hide-sm" style="color:var(--muted)">${sess.notes||''}</td>
       <td style="white-space:nowrap"><button class="del-btn" style="color:var(--muted);margin-right:4px;" onclick="openEditSession('${sess.id}')">✎</button><button class="del-btn" onclick="deleteSession('${sess.id}')">✕</button></td>
     </tr>`;
   }).join('');
@@ -987,6 +1103,7 @@ async function logNutrition() {
 }
 
 async function deleteNutrition(id) {
+  if (!confirm('Delete this day of macros?')) return;
   setSyncDot('loading');
   const { error } = await sb.from('nutrition').delete().eq('id',id);
   if (error) { showToast('Delete failed',true); setSyncDot('err'); return; }
@@ -1002,7 +1119,7 @@ let nutCalChart = null, nutPChart = null, nutCChart = null, nutFChart = null, nu
 function toggleNutRange() {
   nutRangeDays = nutRangeDays === 30 ? 90 : nutRangeDays === 90 ? 0 : 30;
   const btn = document.getElementById('nut-range-btn');
-  if (btn) btn.textContent = nutRangeDays === 0 ? 'All time' : nutRangeDays + ' days';
+  if (btn) btn.textContent = nutRangeDays === 0 ? 'All time' : 'Last ' + nutRangeDays;
   renderNutCharts();
 }
 
@@ -1012,7 +1129,7 @@ function updateNutAvgs(prefix) {
   const pA=avg('protein'),cA=avg('carbs'),fA=avg('fat'),sA=avg('sugar'),calA=avg('calories');
   
   const set=(id,val,bid,cap,unit)=>{
-    const e=document.getElementById(id); if(e) e.textContent=val+(unit||'g');
+    const e=document.getElementById(id); if(e) e.textContent=val+(unit ?? 'g');
     const b=document.getElementById(bid); if(b) b.style.width=Math.min(100,Math.round(val/cap*100))+'%';
   };
   if (prefix==='dash') {
@@ -1032,11 +1149,13 @@ function updateNutAvgs(prefix) {
 
 function renderNutCharts() {
   const sorted = nutrition.slice().sort((a,b)=>a.date.localeCompare(b.date));
-  const filtered = nutRangeDays === 0 ? sorted : sorted.filter(n => {
-    const cutoff = new Date(); cutoff.setDate(cutoff.getDate()-nutRangeDays);
-    return new Date(n.date) >= cutoff;
-  });
+  if (!sorted.length) return;
+  // Anchor the window to the most recent logged day so a logging gap never shows empty charts
+  const anchor = sorted[sorted.length-1].date;
+  const filtered = nutRangeDays === 0 ? sorted : sorted.slice(-nutRangeDays);
   if (!filtered.length) return;
+  const rl = document.getElementById('nut-range-label');
+  if (rl) rl.textContent = `${fmtDate(filtered[0].date)} – ${fmtDate(anchor)} · ${filtered.length} days logged`;
 
   const labels = filtered.map(n=>n.date);
   const chartOpts = (datasets) => ({
@@ -1044,10 +1163,10 @@ function renderNutCharts() {
     data:{labels, datasets},
     options:{
       responsive:true, maintainAspectRatio:true,
-      plugins:{legend:{display:true, labels:{color:'#888780',font:{size:10},boxWidth:10}},
+      plugins:{legend:{display:false},
         tooltip:{backgroundColor:'#1a1a19',borderColor:'#2e2e2c',borderWidth:1,titleColor:'#888780',bodyColor:'#e8e6e1'}},
       scales:{
-        x:{ticks:{maxTicksLimit:8,color:'#555',font:{size:10}},grid:{color:'#1e1e1d'}},
+        x:{ticks:{maxTicksLimit:6,maxRotation:0,color:'#555',font:{size:10},callback:function(v){return fmtDate(this.getLabelForValue(v));}},grid:{color:'#1e1e1d'}},
         y:{ticks:{color:'#555',font:{size:10}},grid:{color:'#1e1e1d'}}
       }
     }
@@ -1112,7 +1231,7 @@ function renderNutrition() {
   const sorted = nutrition.slice().sort((a,b)=>b.date.localeCompare(a.date));
   document.getElementById('nut-tbody').innerHTML = sorted.map(n=>
     `<tr>
-      <td>${n.date}</td>
+      <td class="nowrap" style="color:var(--muted)">${fmtDate(n.date)}</td>
       <td style="color:#e879f9"><strong>${n.calories||'—'}</strong></td>
       <td class="green"><strong>${n.protein}g</strong></td>
       <td class="blue"><strong>${n.carbs}g</strong></td>
@@ -1156,14 +1275,21 @@ function updateBWCards() {
   const setEl = (id, val) => { const e = document.getElementById(id); if(e) e.textContent = val; };
   setEl('bw-current', last.weight);
   setEl('bw-start', first.weight);
-  setEl('bw-start-date', first.date);
+  setEl('bw-start-date', fmtDate(first.date));
   setEl('bw-gain', sign + diffLbs + ' lbs');
   setEl('bw-gain-sub', sorted.length + ' weigh-ins');
-  setEl('bw-rate', (diffLbs >= 0 ? '+' : '-') + rate);
+  // Recent trend: change over the last ~28 days of weigh-ins
+  const ref = bodyweightOn(addDays(last.date, -28)) || first;
+  const rWeeks = Math.max(1, (new Date(last.date) - new Date(ref.date)) / 604800000);
+  const recent = (last.weight - ref.weight) / rWeeks;
+  setEl('bw-rate', (recent >= 0 ? '+' : '') + recent.toFixed(1));
+  const rateEl = document.getElementById('bw-rate');
+  const wantDown = activePhase === 'cut';
+  if (rateEl) rateEl.className = 'card-val ' + ((wantDown ? recent <= 0 : recent >= 0) ? 'green' : 'red');
   // Weight page cards
   setEl('bw-pg-current', last.weight);
   setEl('bw-pg-start', first.weight);
-  setEl('bw-pg-start-date', first.date);
+  setEl('bw-pg-start-date', fmtDate(first.date));
   setEl('bw-pg-change', sign + diffLbs + ' lbs');
   setEl('bw-pg-entries', sorted.length + ' entries');
   setEl('bw-pg-rate', (diffLbs >= 0 ? '+' : '-') + rate + ' lbs/wk');
@@ -1203,6 +1329,7 @@ async function logWeight() {
 }
 
 async function deleteWeight(id) {
+  if (!confirm('Delete this weigh-in?')) return;
   setSyncDot('loading');
   const { error } = await sb.from('bodyweights').delete().eq('id', id);
   if (error) { showToast('Delete failed', true); setSyncDot('err'); return; }
@@ -1230,8 +1357,8 @@ function renderWeightPage() {
           borderWidth: 2,
           backgroundColor: 'rgba(29,158,117,0.06)',
           pointBackgroundColor: '#1d9e75',
-          pointRadius: 5,
-          pointHoverRadius: 7,
+          pointRadius: 2,
+          pointHoverRadius: 6,
           tension: 0.3,
           fill: true,
         }]
@@ -1247,7 +1374,7 @@ function renderWeightPage() {
           }
         },
         scales: {
-          x: { ticks: { maxTicksLimit: 8, color: '#555', font: {size:10} }, grid: { color: '#1e1e1d' } },
+          x: { ticks: { maxTicksLimit: 6, maxRotation: 0, color: '#555', font: {size:10}, callback: function(v){ return fmtDate(this.getLabelForValue(v)); } }, grid: { color: '#1e1e1d' } },
           y: { ticks: { color: '#555', font: {size:10}, callback: v => v + ' lbs' }, grid: { color: '#1e1e1d' } }
         }
       }
@@ -1261,10 +1388,10 @@ function renderWeightPage() {
     const delta = origIdx > 0 ? (b.weight - sorted[origIdx-1].weight).toFixed(1) : null;
     const ds = delta === null ? '—' : delta > 0 ? `<span class="green">+${delta}</span>` : delta < 0 ? `<span class="red">${delta}</span>` : '<span style="color:var(--muted)">0</span>';
     return `<tr>
-      <td>${b.date}</td>
-      <td><strong>${b.weight} lbs</strong></td>
-      <td>${ds}</td>
-      <td style="color:var(--muted)">${b.notes||''}</td>
+      <td class="nowrap" style="color:var(--muted)">${fmtDate(b.date)}</td>
+      <td class="nowrap"><strong>${b.weight} lbs</strong></td>
+      <td class="nowrap">${ds}</td>
+      <td class="hide-sm" style="color:var(--muted)">${b.notes||''}</td>
       <td style="white-space:nowrap"><button class="del-btn" style="color:var(--muted);margin-right:4px;" onclick="openEditWeight('${b.id}')">✎</button><button class="del-btn" onclick="deleteWeight('${b.id}')">✕</button></td>
     </tr>`;
   }).join('');
@@ -1405,20 +1532,13 @@ const GOALS = {
   gym:      { target: 4,   weight: 0.35, lowerIsBetter: false }, // sessions + PR + overload
 };
 
-// Hard reset: only keep entries from the week of 2026-05-31 onwards
-const _now = new Date();
-const _mtStr = _now.toLocaleString('en-US', { timeZone: 'America/Denver' });
-const _mt = new Date(_mtStr);
-const _lastSun = new Date(_mt); _lastSun.setDate(_mt.getDate() - _mt.getDay() - 7);
-const _lastWeekStart = `${_lastSun.getFullYear()}-${String(_lastSun.getMonth()+1).padStart(2,'0')}-${String(_lastSun.getDate()).padStart(2,'0')}`;
-// Always re-filter and save on every load to clear stale entries
-const _allHistory = JSON.parse(localStorage.getItem('weeklyHistory') || '[]');
-let weeklyHistory = _allHistory.filter(w => w.start >= _lastWeekStart);
-localStorage.setItem('weeklyHistory', JSON.stringify(weeklyHistory));
+// Grade history starts with the week of May 31 2026. Grades are always
+// recalculated live from the data, so history is just the list of finished weeks.
+const HISTORY_START = '2026-05-31';
+let weeklyHistory = [];
+try { localStorage.removeItem('weeklyHistory'); } catch(e) {}
 
-function saveWeeklyHistory() {
-  localStorage.setItem('weeklyHistory', JSON.stringify(weeklyHistory));
-}
+function saveWeeklyHistory() {}
 
 // Get Sun–Sat week boundaries for a given date
 function getWeekBounds(d) {
@@ -1538,15 +1658,13 @@ function calcWeekData(start, end) {
     gym:      gymScore,
   };
 
-  // Weighted overall
-  const overall = Math.round(
-    scores.protein  * GOALS.protein.weight  +
-    scores.carbs    * GOALS.carbs.weight    +
-    scores.fat      * GOALS.fat.weight      +
-    scores.sugar    * GOALS.sugar.weight    +
-    scores.calories * GOALS.calories.weight +
-    scores.gym      * GOALS.gym.weight
-  );
+  // Weighted overall — only over categories that have data, so a week where
+  // macros weren't logged is graded on the gym alone instead of failing.
+  const hasNut = nutDays.length > 0;
+  const parts = [['gym', GOALS.gym.weight]];
+  if (hasNut) ['protein','carbs','fat','sugar','calories'].forEach(k => parts.push([k, GOALS[k].weight]));
+  const wSum = parts.reduce((s,[,w]) => s + w, 0);
+  const overall = Math.round(parts.reduce((s,[k,w]) => s + scores[k] * w, 0) / wSum);
 
   return {
     start, end,
@@ -1555,6 +1673,8 @@ function calcWeekData(start, end) {
     scores, overall,
     nutDays: nutDays.length,
     exCount: exNames.length,
+    gymOnly: !hasNut,
+    hasData: hasNut || sessionCount > 0 || end < todayStr(),
   };
 }
 
@@ -1590,7 +1710,13 @@ function getPreviousWeekBounds() {
 }
 
 function autoLockPastWeeks() {
-  // Just track WHICH weeks are "locked" (completed) — dates only, not static data
+  // Every finished Sun–Sat week from HISTORY_START up to last Saturday (MT)
+  const thisWeek = getWeekBoundsForDate(getMTDate()).start;
+  const list = [];
+  for (let s = HISTORY_START; s < thisWeek; s = addDays(s, 7)) list.push({ start: s, end: addDays(s, 6) });
+  weeklyHistory = list.reverse();
+}
+function _oldAutoLockUnused() {
   const mt = getMTDate();
   const todayStr = (() => {
     const y = mt.getFullYear(), m = String(mt.getMonth()+1).padStart(2,'0'), d = String(mt.getDate()).padStart(2,'0');
@@ -1631,7 +1757,7 @@ function renderWeeklyReport() {
   const daysLeft = 6 - mt.getDay(); // days until end of week (Sat)
 
   document.getElementById('weekly-range-label').textContent =
-    `${start} – ${end} · Live grading · ${daysLeft} day${daysLeft!==1?'s':''} remaining`;
+    `${fmtDate(start)} – ${fmtDate(end)} · Sun–Sat · live grading`;
 
   const data = calcWeekData(start, end);
   renderWeekLiveGrade(data, false);
@@ -1644,18 +1770,24 @@ function renderWeeklyReport() {
 function renderWeekLiveGrade(data, isFinal) {
   const grade = scoreToGrade(data.overall);
   const el = document.getElementById('weekly-overall-grade');
-  el.textContent = grade.letter;
-  el.style.color = grade.color;
-
-  document.getElementById('weekly-overall-score').textContent =
-    `${data.overall}/100 · ${6 - getMTDate().getDay()} day(s) remaining this week`;
+  const left = 6 - getMTDate().getDay();
+  if (!data.hasData) {
+    el.textContent = '—'; el.style.color = 'var(--muted)';
+    document.getElementById('weekly-overall-score').textContent = `Nothing logged yet · ${left} day${left!==1?'s':''} left`;
+  } else {
+    el.textContent = grade.letter;
+    el.style.color = grade.color;
+    document.getElementById('weekly-overall-score').textContent =
+      `${data.overall}/100${data.gymOnly ? ' · gym only' : ''} · ${left} day${left!==1?'s':''} left`;
+  }
 
   // Status message
   const msgs = [];
   if (data.sessionCount < GOALS.gym.target) msgs.push(`🏋 ${data.sessionCount}/${GOALS.gym.target} sessions this week`);
   else msgs.push(`🏋 All ${GOALS.gym.target} gym sessions hit!`);
   if (data.prsHit > 0) msgs.push(`🏆 ${data.prsHit} PR${data.prsHit>1?'s':''} this week!`);
-  if (data.scores.protein < 70) msgs.push(`⚠ Protein low — avg ${data.pAvg}g vs ${GOALS.protein.target}g goal`);
+  if (data.nutDays && data.scores.protein < 70) msgs.push(`⚠ Protein low — avg ${data.pAvg}g vs ${GOALS.protein.target}g goal`);
+  if (!data.nutDays) msgs.push('🍽 No macros logged — grade counts the gym only');
   document.getElementById('weekly-status-msg').innerHTML = msgs.join('<br>');
 
   // Category cards
@@ -1669,7 +1801,7 @@ function renderWeekLiveGrade(data, isFinal) {
   ];
 
   document.getElementById('weekly-category-cards').innerHTML = cats.map(cat => {
-    const g = scoreToGrade(cat.score);
+    const g = cat.score === null ? { letter: '—', color: 'var(--muted)' } : scoreToGrade(cat.score);
     return `<div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
         <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">${cat.label}</div>
@@ -1677,7 +1809,7 @@ function renderWeekLiveGrade(data, isFinal) {
       </div>
       <div style="font-size:11px;color:var(--muted);">${cat.detail}</div>
       <div style="margin-top:8px;height:3px;background:var(--border);border-radius:2px;">
-        <div style="height:100%;width:${Math.min(100,cat.score)}%;background:${g.color};border-radius:2px;transition:width 0.4s;"></div>
+        <div style="height:100%;width:${Math.min(100,cat.score||0)}%;background:${g.color};border-radius:2px;transition:width 0.4s;"></div>
       </div>
     </div>`;
   }).join('');
@@ -1703,9 +1835,10 @@ function deleteWeeklyEntry(start) {
 }
 
 function renderWeeklyHistoryTable() {
+  autoLockPastWeeks();
   const tbody = document.getElementById('weekly-history-tbody');
   if (!weeklyHistory.length) {
-    tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:24px;">No completed weeks yet — past weeks auto-save at end of Saturday.</td></tr>`;
+    tbody.innerHTML = `<tr class="empty-row"><td colspan="10">No completed weeks yet — each week is graded after Saturday.</td></tr>`;
     return;
   }
   // Always recalculate live from Supabase data so edits to past entries are reflected
@@ -1713,18 +1846,22 @@ function renderWeeklyHistoryTable() {
     const data = calcWeekData(w.start, w.end); // live recalc
     const g  = scoreToGrade(data.overall);
     const sg = scoreToGrade(data.scores.gym);
+    const dash = '<span style="color:var(--muted)">—</span>';
+    const nut = (v, cls, u) => data.nutDays ? `<span class="${cls}">${v}${u}</span>` : dash;
+    const gradeCell = data.hasData
+      ? `<span style="font-family:var(--font-head);font-size:18px;font-weight:800;color:${g.color}">${g.letter}</span>${data.gymOnly ? '<div style="font-size:9px;color:var(--muted);">gym only</div>' : ''}`
+      : dash;
     return `<tr>
-      <td style="white-space:nowrap;color:var(--muted)">${w.start} – ${w.end}</td>
-      <td><span style="font-family:var(--font-head);font-size:18px;font-weight:800;color:${g.color}">${g.letter}</span></td>
-      <td style="color:${g.color};font-weight:600;">${data.overall}/100</td>
-      <td class="green">${data.pAvg}g</td>
-      <td class="blue">${data.cAvg}g</td>
-      <td class="yellow">${data.fAvg}g</td>
-      <td style="color:#e879f9">${data.calAvg}</td>
+      <td class="nowrap" style="color:var(--muted)">${fmtDate(w.start)} – ${fmtDate(w.end)}</td>
+      <td>${gradeCell}</td>
+      <td class="hide-sm" style="color:${g.color};font-weight:600;">${data.hasData ? data.overall + '/100' : ''}</td>
+      <td>${nut(data.pAvg, 'green', 'g')}</td>
+      <td class="hide-sm">${nut(data.cAvg, 'blue', 'g')}</td>
+      <td class="hide-sm">${nut(data.fAvg, 'yellow', 'g')}</td>
+      <td class="hide-sm">${nut(data.calAvg, '', '')}</td>
       <td><span style="font-family:var(--font-head);font-size:14px;font-weight:700;color:${sg.color}">${sg.letter}</span></td>
-      <td style="color:var(--muted)">${data.sessionCount}/${GOALS.gym.target}</td>
-      <td style="color:var(--yellow)">${data.prsHit} 🏆</td>
-      <td><button class="del-btn" onclick="deleteWeeklyEntry('${w.start}')">✕</button></td>
+      <td class="hide-sm" style="color:var(--muted)">${data.sessionCount}/${GOALS.gym.target}</td>
+      <td class="nowrap" style="color:var(--yellow)">${data.prsHit} 🏆</td>
     </tr>`;
   }).join('');
 }
@@ -1816,6 +1953,7 @@ function _renderFunStatsInner() {
   const today = new Date();
   const rustyExercises = Object.keys(exCounts).filter(name => {
     const s = getExSessions(name);
+    if (s.length < 5 || getExCategory(name) === 'Retired') return false;
     const last = new Date(s[s.length-1].date+'T12:00:00');
     return (today - last) / 86400000 > 30;
   });
@@ -2119,8 +2257,9 @@ document.addEventListener('click', e => {
 // INIT
 // ══════════════════════════════════════════════
 async function init() {
-  document.getElementById('log-date').value = new Date().toISOString().split('T')[0];
-  document.getElementById('nut-date').value  = new Date().toISOString().split('T')[0];
+  document.getElementById('log-date').value = todayStr();
+  document.getElementById('nut-date').value = todayStr();
+  document.getElementById('bw-date').value  = todayStr();
 
   const ok = await loadData();
   document.getElementById('loading-overlay').classList.add('hidden');
@@ -2131,6 +2270,7 @@ async function init() {
     renderDashboard();
     updateBWCards();
     renderWeeklyHistoryTable();
+    updateCalc();
   }
 }
 
