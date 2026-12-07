@@ -693,12 +693,13 @@ function showPage(page, exName) {
 // ══════════════════════════════════════════════
 const WORKOUT_CATS = {
   'Shouldey Army': ['Shoulder Press','Tricep Pushdown (Cable)','Lateral Raise (Machine)','Reverse Fly (Machine)','SA Reverse Fly (Cable)','Preacher Curl'],
-  'Chesty Backy':  ['Iso-Lateral Chest Press','Iso Lateral Row (Machine)','Incline Bench Press (Machine)','Chest Fly (Machine)','Incline Bench Press (Dumbbell)'],
+  'Chesty Backy':  ['Iso-Lateral Chest Press','Iso Lateral Row (Machine)','Incline Bench Press (Machine)','Pull Up (Assisted)','Chest Fly (Machine)','Incline Bench Press (Dumbbell)'],
   'Leggies':       ['Standing Calf Raise (Machine)','Seated Leg Press','Leg Curl (Machine)','Leg Extension Machine','Prone Leg Curl'],
+  'Extras':        ['Bicep Curl (Dumbbell)','Hammer Curl (Dumbbell)','Preacher Curl (Dumbbell)','Shoulder Press (Dumbbell)','Lateral Raise (Dumbbell)','Lat Pulldown - Underhand (Cable)','Lat Pulldown - Wide Grip (Cable)','Seated Row (Machine)','Seated Row (Cable)','Chest Fly (Dumbbell)','Romanian Deadlift (Dumbbell)'],
   'Retired':       ['Tricep Extension (Machine)'],
 };
-const CAT_COLORS = {'Shouldey Army':'#a78bfa','Chesty Backy':'#f472b6','Leggies':'#34d399','Retired':'#666666','Other':'#888780'};
-const CAT_ORDER = ['Shouldey Army','Chesty Backy','Leggies','Other','Retired'];
+const CAT_COLORS = {'Shouldey Army':'#a78bfa','Chesty Backy':'#f472b6','Leggies':'#34d399','Extras':'#fbbf24','Retired':'#666666','Other':'#888780'};
+const CAT_ORDER = ['Shouldey Army','Chesty Backy','Leggies','Extras','Other','Retired'];
 function getExCategory(name) {
   for (const cat of Object.keys(WORKOUT_CATS)) {
     if (WORKOUT_CATS[cat].includes(name)) return cat;
